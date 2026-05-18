@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drive Simulator — City Mayhem</title>
+    <meta name="description" content="An immersive 3D web-based car driving simulator with city streets and minion mayhem.">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- ── In-Game HUD ─────────────────────────────────────────────── -->
+    <div id="ui-container">
+        <h1>Drive Simulator</h1>
+        <div id="score-display">Score: <span id="score-value">0</span></div>
+        <div id="speedometer">Speed: <span id="speed-value">0</span> km/h</div>
+        <div id="controls-hint">
+            <p>Controls:</p>
+            <ul>
+                <li><span>W / ↑</span>: Accelerate</li>
+                <li><span>S / ↓</span>: Brake / Reverse</li>
+                <li><span>A / ←</span>: Turn Left</li>
+                <li><span>D / →</span>: Turn Right</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- ── Off-Road Warning ────────────────────────────────────────── -->
+    <div id="offroad-warning"></div>
+
+    <!-- ── Minion Hit Popup ────────────────────────────────────────── -->
+    <div id="minion-crash-overlay" style="display:none;">
+        <div class="popup-icon">🍌</div>
+        <div class="popup-title">Minion Flattened!</div>
+        <div id="minion-penalty-text" class="popup-penalty">-200 points!</div>
+    </div>
+
+    <!-- ── Main Menu / Crash Menu ──────────────────────────────────── -->
+    <div id="main-menu">
+        <div class="menu-card">
+            <div class="menu-logo">🚗</div>
+            <h2 id="menu-title">Drive Simulator</h2>
+
+            <!-- Current score — shown prominently on crash, hidden on first load -->
+            <div id="menu-score-block" style="display:none;">
+                <div class="menu-score-label">Your Score</div>
+                <div id="menu-score-value" class="menu-score-value">0</div>
+            </div>
+
+            <!-- High Score — smaller badge -->
+            <div class="menu-highscore">
+                <span class="hs-label">🏆 Best</span>
+                <span id="hs-menu-value" class="hs-value">0</span>
+            </div>
+
+            <button id="menu-btn">Start Game</button>
+            <div class="menu-hint">Hit minions for penalties · Avoid crashes · Beat your high score</div>
+        </div>
+    </div>
+
+    <!-- ── Crash Flash Overlay ─────────────────────────────────────── -->
+    <div id="crash-overlay" style="display:none;"></div>
+
+    <!-- ── High Score Ceremony ─────────────────────────────────────── -->
+    <div id="hs-ceremony" style="display:none;">
+        <div class="ceremony-inner">
+            <div class="ceremony-emoji">🏆</div>
+            <div class="ceremony-title">NEW HIGH SCORE!</div>
+            <div class="ceremony-sparkles">✨ 🎉 ✨ 🎊 ✨ 🎉 ✨</div>
+        </div>
+    </div>
+
+    <div id="game-container"></div>
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>

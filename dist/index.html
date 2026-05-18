@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Driving Simulator</title>
+    <meta name="description" content="A true 3D web-based car driving simulator.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Using Vite and npm for Three.js -->
+  <script type="module" crossorigin src="/assets/index-BCSEFeor.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-Cu_9q7Fd.css">
+</head>
+<body>
+    <div id="ui-container">
+        <h1>Driving Simulator</h1>
+        <div id="score-display">Score: <span id="score-value">0</span></div>
+        <div id="speedometer">Speed: <span id="speed-value">0</span> km/h</div>
+        <div id="controls-hint">
+            <p>Controls:</p>
+            <ul>
+                <li><span>W / Up</span>: Accelerate</li>
+                <li><span>S / Down</span>: Brake / Reverse</li>
+                <li><span>A / Left</span>: Turn Left</li>
+                <li><span>D / Right</span>: Turn Right</li>
+            </ul>
+        </div>
+    </div>
+    <div id="crash-overlay" style="display:none;">
+        <h1>CRASHED!</h1>
+    </div>
+    <div id="game-container"></div>
+</body>
+</html>
